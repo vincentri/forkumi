@@ -24,6 +24,8 @@ type ContactPageProps = {
 };
 
 type ContactText = {
+  h1Line1: string;
+  h1Line2: string;
   intro: string;
   formHeading: string;
   hoursHeading: string;
@@ -37,6 +39,8 @@ type ContactText = {
 
 const CONTACT_DEFAULTS: Record<"id" | "en", ContactText> = {
   en: {
+    h1Line1: "Let's start",
+    h1Line2: "together",
     intro: "Got a project or question? We reply fast. Choose the contact method you prefer.",
     formHeading: "Send a quick message",
     hoursHeading: "Working hours",
@@ -48,6 +52,8 @@ const CONTACT_DEFAULTS: Record<"id" | "en", ContactText> = {
     successMessage: "Almost done! Press send in WhatsApp. Chat didn't open?",
   },
   id: {
+    h1Line1: "Ayo mulai",
+    h1Line2: "bareng kami",
     intro: "Punya proyek atau pertanyaan? Kami balas cepat. Pilih cara paling nyaman buatmu.",
     formHeading: "Kirim pesan singkat",
     hoursHeading: "Jam operasional",
@@ -73,8 +79,8 @@ export default async function ContactPage({ params }: ContactPageProps): Promise
   const defaults = CONTACT_DEFAULTS[locale];
 
   const hl = Number.parseInt(settings.contactH1HighlightIndex ?? "1", 10);
-  const h1Line1 = firstValue(settings.contactH1Line1, defaults.intro) ?? defaults.intro;
-  const h1Line2 = firstValue(settings.contactH1Line2, defaults.intro) ?? defaults.intro;
+  const h1Line1 = firstValue(settings.contactH1Line1, defaults.h1Line1) ?? defaults.h1Line1;
+  const h1Line2 = firstValue(settings.contactH1Line2, defaults.h1Line2) ?? defaults.h1Line2;
   const intro = firstValue(settings.contactIntro, defaults.intro) ?? defaults.intro;
   const formHeading =
     firstValue(settings.contactFormHeading, defaults.formHeading) ?? defaults.formHeading;
