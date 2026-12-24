@@ -2,7 +2,11 @@
 
 import { useState, type FormEvent, type ReactElement } from "react";
 
+import { whatsappEnquiryUrl } from "../../whatsapp";
+
 type ContactFormProps = {
+  locale: "id" | "en";
+  whatsappUrl: string;
   formHeading: string;
   nameLabel: string;
   emailLabel: string;
@@ -12,12 +16,11 @@ type ContactFormProps = {
   messageLabel: string;
   submitLabel: string;
   successMessage: string;
-  errorMessage: string;
 };
 
-type FormState = "idle" | "submitting" | "success" | "error";
-
 export function ContactForm({
+  locale,
+  whatsappUrl,
   formHeading,
   nameLabel,
   emailLabel,
@@ -27,107 +30,31 @@ export function ContactForm({
   messageLabel,
   submitLabel,
   successMessage,
-  errorMessage,
 }: ContactFormProps): ReactElement {
-  const [state, setState] = useState<FormState>("idle");
-  const [error, setError] = useState<string | null>(null);
+  const [sentUrl, setSentUrl] = useState<string | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [pkg, setPkg] = useState(pkgPlaceholder);
   const [message, setMessage] = useState("");
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>): Promise<void> {
+  function onSubmit(event: FormEvent<HTMLFormElement>): void {
     event.preventDefault();
-    setState("submitting");
-    setError(null);
-    try {
-      // Contact API lives on the API app (not the public web origin).
-      const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(
-        /\/$/,
-        "",
-      );
-      const response = await fetch(`${apiBase}/api/contact`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, pkg, message }),
-      });
-      if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        setError(typeof body?.error === "string" && body.error.trim() ? body.error : errorMessage);
-        setState("error");
-        return;
-      }
-      setName("");
-      setEmail("");
-      setPkg(pkgPlaceholder);
-      setMessage("");
-      setState("success");
-    } catch {
-      setError(errorMessage);
-      setState("error");
-    }
-  }
+    const plan = pkg === pkgPlaceholder ? undefined : pkg;
+    const url = whatsappEnquiryUrl(whatsappUrl, { locale, name, email, pkg: plan, message });
 
-  if (state === "success") {
-    return (
-      <form className="form reveal d1" onSubmit={onSubmit}>
-        <div style={{ fontWeight: 800, fontSize: "20px", marginBottom: "4px" }}>{formHeading}</div>
-        <p
-          role="status"
-          style={{
-            fontWeight: 800,
-            fontSize: "18px",
-            marginBottom: "16px",
-            color: "var(--purple)",
-          }}
-        >
-          {successMessage}
-        </p>
-        <label>
-          {nameLabel}
-          <input
-            name="cname"
-            type="text"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-        </label>
-        <label>
-          {emailLabel}
-          <input
-            name="cemail"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-        </label>
-        <label>
-          {pkgLabel}
-          <select name="cpkg" value={pkg} onChange={(e) => setPkg(e.target.value)}>
-            <option value={pkgPlaceholder}>{pkgPlaceholder}</option>
-            {pkgOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          {messageLabel}
-          <textarea
-            name="cmsg"
-            required
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-          />
-        </label>
-        <button type="submit" className="btn primary">
-          {submitLabel} <span className="ar">➔</span>
-        </button>
-      </form>
-    );
+    // WhatsApp is the real channel. The API copy (admin list, email alert) is best-effort,
+    // so an API outage never blocks an enquiry.
+    const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
+    void fetch(`${apiBase}/api/contact`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, pkg: plan, message, locale }),
+      keepalive: true,
+    }).catch(() => {});
+
+    // Opened synchronously in the submit gesture so popup blockers allow it.
+    window.open(url, "_blank", "noopener");
+    setSentUrl(url);
   }
 
   return (
@@ -173,12 +100,15 @@ export function ContactForm({
           onChange={(e) => setMessage(e.target.value)}
         />
       </label>
-      <button type="submit" className="btn primary" disabled={state === "submitting"}>
-        {state === "submitting" ? "..." : submitLabel} <span className="ar">➔</span>
+      <button type="submit" className="btn primary">
+        {submitLabel} <span className="ar">➔</span>
       </button>
-      {state === "error" && error ? (
-        <p role="alert" style={{ color: "var(--rose)", marginTop: "8px" }}>
-          {error}
+      {sentUrl ? (
+        <p role="status" style={{ marginTop: "8px" }}>
+          {successMessage}{" "}
+          <a href={sentUrl} target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>
+            {locale === "id" ? "Buka WhatsApp" : "Open WhatsApp"}
+          </a>
         </p>
       ) : null}
     </form>

@@ -33,7 +33,6 @@ type ContactText = {
   fieldMessage: string;
   fieldSubmit: string;
   successMessage: string;
-  errorMessage: string;
 };
 
 const CONTACT_DEFAULTS: Record<"id" | "en", ContactText> = {
@@ -46,8 +45,7 @@ const CONTACT_DEFAULTS: Record<"id" | "en", ContactText> = {
     fieldPkg: "Plan of interest",
     fieldMessage: "Message",
     fieldSubmit: "Send via WhatsApp",
-    successMessage: "Thanks! We'll get back to you soon.",
-    errorMessage: "Could not send. Try again later.",
+    successMessage: "Almost done! Press send in WhatsApp. Chat didn't open?",
   },
   id: {
     intro: "Punya proyek atau pertanyaan? Kami balas cepat. Pilih cara paling nyaman buatmu.",
@@ -58,8 +56,7 @@ const CONTACT_DEFAULTS: Record<"id" | "en", ContactText> = {
     fieldPkg: "Paket diminati",
     fieldMessage: "Pesan",
     fieldSubmit: "Kirim via WhatsApp",
-    successMessage: "Terima kasih! Kami balas segera.",
-    errorMessage: "Gagal mengirim. Coba lagi nanti.",
+    successMessage: "Tinggal tekan kirim di WhatsApp. Chat-nya belum terbuka?",
   },
 };
 
@@ -93,8 +90,6 @@ export default async function ContactPage({ params }: ContactPageProps): Promise
     firstValue(settings.contactFieldSubmit, defaults.fieldSubmit) ?? defaults.fieldSubmit;
   const successMessage =
     firstValue(settings.contactSuccessMessage, defaults.successMessage) ?? defaults.successMessage;
-  const errorMessage =
-    firstValue(settings.contactErrorMessage, defaults.errorMessage) ?? defaults.errorMessage;
 
   const whatsappUrl = safeHref(settings.contactWhatsappUrl, WHATSAPP_FALLBACK);
   const whatsappLabel = "WhatsApp";
@@ -199,6 +194,8 @@ export default async function ContactPage({ params }: ContactPageProps): Promise
             </div>
             <div className="reveal d1">
               <ContactForm
+                locale={locale}
+                whatsappUrl={whatsappUrl}
                 formHeading={formHeading}
                 nameLabel={fieldName}
                 emailLabel={fieldEmail}
@@ -208,7 +205,6 @@ export default async function ContactPage({ params }: ContactPageProps): Promise
                 messageLabel={fieldMessage}
                 submitLabel={fieldSubmit}
                 successMessage={successMessage}
-                errorMessage={errorMessage}
               />
             </div>
           </div>
