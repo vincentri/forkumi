@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactElement } from "react";
 
-import { resolveAssetUrl } from "../../front-page-settings";
+import { BrandLogo } from "./BrandLogo";
 
 type SiteNavProps = {
   locale: "id" | "en";
@@ -35,7 +35,6 @@ export function SiteNav({ locale, settings }: SiteNavProps): ReactElement {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  const logo = resolveAssetUrl(settings.logo) ?? "/assets/img/logo.svg";
   const ctaLabel = settings.headerCtaLabel?.trim() || TALK[locale];
   const ctaUrl = settings.headerCtaUrl?.trim() || WA_FALLBACK;
 
@@ -74,7 +73,7 @@ export function SiteNav({ locale, settings }: SiteNavProps): ReactElement {
   return (
     <nav className={scrolled ? "scrolled" : undefined} id="nav-mount">
       <Link className="brand" href={localeHref(locale, "")}>
-        <img src={logo} alt={settings.site_name?.trim() || "Forkumi"} />
+        <BrandLogo logo={settings.logo} siteName={settings.site_name} />
       </Link>
       {open ? (
         <div className="nav-backdrop" aria-hidden="true" onClick={() => setOpen(false)} />

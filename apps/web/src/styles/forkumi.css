@@ -215,6 +215,12 @@ nav .brand img {
   max-width: 125px;
   height: auto;
 }
+/* Fallback wordmark: no room next to the CTA and menu button on phones. */
+@media (max-width: 480px) {
+  nav .brand span {
+    display: none;
+  }
+}
 .nav-links {
   display: flex;
   gap: 24px;

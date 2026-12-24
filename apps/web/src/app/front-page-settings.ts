@@ -8,6 +8,9 @@ export const DEFAULT_DESCRIPTION = "Forkumi design subscription website";
 const ABSOLUTE_ASSET_PATTERN = /^(https?:|data:|blob:)/;
 const MANAGED_ASSET_PATTERN = /^\/?(uploads|defaults|assets)\//;
 
+/** Bundled with the web app, so it renders even when the API or CMS settings are unavailable. */
+export const BRAND_MARK_FALLBACK = "/assets/img/loading.png";
+
 function apiOrigin(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
 }

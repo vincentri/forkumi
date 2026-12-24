@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactElement } from "react";
 
-import { resolveAssetUrl } from "../../front-page-settings";
+import { BrandLogo } from "./BrandLogo";
 
 type SiteFooterProps = {
   locale: "id" | "en";
@@ -46,7 +46,6 @@ function safeHref(value: string, fallback: string): string {
 }
 
 export function SiteFooter({ locale, settings }: SiteFooterProps): ReactElement {
-  const logoFooter = resolveAssetUrl(settings.logoFooter) ?? "/assets/img/logo.svg";
   const phoneLabel = pick(settings, "contactPhoneLabel", "+65 8089 2716");
   const phoneUrl = safeHref(pick(settings, "contactPhoneUrl", PHONE), PHONE);
   const whatsappUrl = safeHref(pick(settings, "contactWhatsappUrl", WA), WA);
@@ -67,7 +66,7 @@ export function SiteFooter({ locale, settings }: SiteFooterProps): ReactElement 
         <div className="fcols">
           <div>
             <div className="fbrand">
-              <img src={logoFooter} alt={settings.site_name?.trim() || "Forkumi"} />
+              <BrandLogo logo={settings.logoFooter} siteName={settings.site_name} />
             </div>
             <p className="ftag">{pick(settings, "footerTagline", LABELS.tag[locale])}</p>
           </div>
