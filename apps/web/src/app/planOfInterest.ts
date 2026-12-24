@@ -1,4 +1,5 @@
 import { fetchNextOptions } from "./cache-config";
+import { FALLBACK_PLAN_OPTIONS } from "./fallback-content";
 
 function apiOrigin(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
@@ -19,13 +20,13 @@ export async function getPlanOfInterestOptions(
       fetchNextOptions(["public:planOfInterest"]),
     );
     if (!response.ok) {
-      return [];
+      return FALLBACK_PLAN_OPTIONS;
     }
     const payload = (await response.json()) as {
       result?: { data?: { json?: PlanOfInterestOption[] } };
     };
     return payload.result?.data?.json ?? [];
   } catch {
-    return [];
+    return FALLBACK_PLAN_OPTIONS;
   }
 }

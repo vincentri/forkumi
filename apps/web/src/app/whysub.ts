@@ -1,4 +1,5 @@
 import { fetchNextOptions } from "./cache-config";
+import { FALLBACK_WHYSUB_CARDS } from "./fallback-content";
 
 function apiOrigin(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
@@ -19,11 +20,11 @@ export async function getWhysubCards(locale: "id" | "en"): Promise<WhysubCardDat
       fetchNextOptions(["public:whysub"]),
     );
     if (!response.ok) {
-      return [];
+      return FALLBACK_WHYSUB_CARDS[locale];
     }
     const payload = (await response.json()) as { result?: { data?: { json?: WhysubCardData[] } } };
     return payload.result?.data?.json ?? [];
   } catch {
-    return [];
+    return FALLBACK_WHYSUB_CARDS[locale];
   }
 }

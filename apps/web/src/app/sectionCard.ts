@@ -1,4 +1,5 @@
 import { fetchNextOptions } from "./cache-config";
+import { FALLBACK_SECTION_CARDS } from "./fallback-content";
 
 function apiOrigin(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
@@ -40,6 +41,10 @@ export type SectionCardData = {
   icon: string | null;
 };
 
+function fallbackCards(locale: "id" | "en", section?: SectionCardKind): SectionCardData[] {
+  return FALLBACK_SECTION_CARDS[locale].filter((card) => !section || card.section === section);
+}
+
 export async function getSectionCards(
   locale: "id" | "en",
   section?: SectionCardKind,
@@ -53,13 +58,13 @@ export async function getSectionCards(
       fetchNextOptions(["public:sectionCard"]),
     );
     if (!response.ok) {
-      return [];
+      return fallbackCards(locale, section);
     }
     const payload = (await response.json()) as {
       result?: { data?: { json?: SectionCardData[] } };
     };
     return payload.result?.data?.json ?? [];
   } catch {
-    return [];
+    return fallbackCards(locale, section);
   }
 }

@@ -1,4 +1,5 @@
 import { fetchNextOptions } from "./cache-config";
+import { FALLBACK_PROCESS_PHASES } from "./fallback-content";
 
 function apiOrigin(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
@@ -19,13 +20,13 @@ export async function getProcessPhases(locale: "id" | "en"): Promise<ProcessPhas
       fetchNextOptions(["public:processPhase"]),
     );
     if (!response.ok) {
-      return [];
+      return FALLBACK_PROCESS_PHASES[locale];
     }
     const payload = (await response.json()) as {
       result?: { data?: { json?: ProcessPhaseData[] } };
     };
     return payload.result?.data?.json ?? [];
   } catch {
-    return [];
+    return FALLBACK_PROCESS_PHASES[locale];
   }
 }

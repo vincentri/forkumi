@@ -117,22 +117,22 @@ export async function WhySubscribeSection({
         </div>
       </section>
 
-      <section className="sec dark" id="compare">
-        <div className="wrap">
-          <div className="sec-top">
-            <div>
-              <span className="eyebrow reveal" style={{ color: "var(--gold)" }}>
-                {cmp.eye}
-              </span>
-              <h2 className="sec-head reveal" style={{ color: "#fff" }}>
-                {cmp.headLine1}
-                <br />
-                <span className="hl">{cmp.headLine2}</span>
-              </h2>
+      {cols > 0 && compareData.rows.length > 0 ? (
+        <section className="sec dark" id="compare">
+          <div className="wrap">
+            <div className="sec-top">
+              <div>
+                <span className="eyebrow reveal" style={{ color: "var(--gold)" }}>
+                  {cmp.eye}
+                </span>
+                <h2 className="sec-head reveal" style={{ color: "#fff" }}>
+                  {cmp.headLine1}
+                  <br />
+                  <span className="hl">{cmp.headLine2}</span>
+                </h2>
+              </div>
             </div>
-          </div>
 
-          {cols > 0 && compareData.rows.length > 0 ? (
             <div className="cmp-wrap reveal" style={{ marginTop: "30px" }}>
               <div className="cmp" style={{ gridTemplateColumns: gridTemplate }}>
                 <div
@@ -170,10 +170,10 @@ export async function WhySubscribeSection({
                 ))}
               </div>
             </div>
-          ) : null}
-          <p className="whysub-line reveal">{line}</p>
-        </div>
-      </section>
+            <p className="whysub-line reveal">{line}</p>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

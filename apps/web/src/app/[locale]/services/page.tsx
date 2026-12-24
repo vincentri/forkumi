@@ -162,7 +162,7 @@ export default async function ServicesPage({ params }: ServicesPageProps): Promi
           {categories.length > 0 ? (
             <div className="svccats">
               {categories.map((card) => {
-                const iconSrc = resolveAssetUrl(card.image);
+                const iconSrc = resolveAssetUrl(card.image) ?? card.bundledImage;
                 return (
                   <div key={card.id} className={`svccat ${card.tint} reveal`}>
                     {iconSrc ? <img className="ic" src={iconSrc} alt="" loading="lazy" /> : null}

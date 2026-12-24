@@ -1,4 +1,5 @@
 import { fetchNextOptions } from "./cache-config";
+import { FALLBACK_INDUSTRIES } from "./fallback-content";
 
 function apiOrigin(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");
@@ -18,13 +19,13 @@ export async function getIndustryItems(locale: "id" | "en"): Promise<IndustryIte
       fetchNextOptions(["public:industry"]),
     );
     if (!response.ok) {
-      return [];
+      return FALLBACK_INDUSTRIES[locale];
     }
     const payload = (await response.json()) as {
       result?: { data?: { json?: IndustryItemData[] } };
     };
     return payload.result?.data?.json ?? [];
   } catch {
-    return [];
+    return FALLBACK_INDUSTRIES[locale];
   }
 }

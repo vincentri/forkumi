@@ -519,80 +519,88 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
 
       <WhySubscribeSection rawLocale={rawLocale} bg="g-pink" />
 
-      <section className="sec g-peach" id="work">
-        <div className="wrap">
-          <div className="sec-top">
-            <div>
-              <span className="eyebrow reveal">{workEye}</span>
-              <h2 className="sec-head reveal">
-                <span className={workHighlightIndex === 0 ? "hl" : undefined}>{workHeadLine1}</span>
-                <br />
-                <span className={workHighlightIndex === 1 ? "hl" : undefined}>{workHeadLine2}</span>
-              </h2>
+      {featuredPortfolios.length > 0 ? (
+        <section className="sec g-peach" id="work">
+          <div className="wrap">
+            <div className="sec-top">
+              <div>
+                <span className="eyebrow reveal">{workEye}</span>
+                <h2 className="sec-head reveal">
+                  <span className={workHighlightIndex === 0 ? "hl" : undefined}>
+                    {workHeadLine1}
+                  </span>
+                  <br />
+                  <span className={workHighlightIndex === 1 ? "hl" : undefined}>
+                    {workHeadLine2}
+                  </span>
+                </h2>
+              </div>
+              <p className="intro reveal d1">{workIntro}</p>
             </div>
-            <p className="intro reveal d1">{workIntro}</p>
-          </div>
-          {featuredPortfolios.map((item, i) => {
-            const badge = i === 0 ? featuredBadge : featuredBadgeOther;
-            const isLogo = !!item.logoBg;
-            const resolvedImage = resolveAssetUrl(item.image);
-            const imageBlock = isLogo ? (
-              <div className="pimg logo" style={{ background: item.logoBg ?? "#241C16" }}>
-                <span className="pbadge">{badge}</span>
-                {resolvedImage ? <img src={resolvedImage} alt={item.name} loading="lazy" /> : null}
-              </div>
-            ) : resolvedImage ? (
-              <div className="pimg">
-                <span className="ph">{item.name}</span>
-                <span className="pbadge">{badge}</span>
-                <img src={resolvedImage} alt={item.name} loading="lazy" />
-              </div>
-            ) : (
-              <div className="pimg">
-                <span className="ph">{item.name}</span>
-                <span className="pbadge">{badge}</span>
-              </div>
-            );
-            const primaryCta = item.url ? (
-              <a className="btn primary sm" href={item.url} target="_blank" rel="noopener">
-                {featuredCtaVisit} <span className="ar">➔</span>
-              </a>
-            ) : (
-              <a
-                className="btn primary sm"
-                href={featuredWhatsappFallback}
-                target="_blank"
-                rel="noopener"
-              >
-                {featuredCtaDiscuss} <span className="ar">➔</span>
-              </a>
-            );
-            return (
-              <div key={item.id} className="port-feat reveal" style={{ marginBottom: "26px" }}>
-                {imageBlock}
-                <div className="port-info">
-                  <h3>{item.name}</h3>
-                  <div className="psub">{item.sub}</div>
-                  {item.tags.length > 0 ? (
-                    <div className="ptags">
-                      {item.tags.map((tag, ti) => (
-                        <span key={ti}>{tag}</span>
-                      ))}
-                    </div>
+            {featuredPortfolios.map((item, i) => {
+              const badge = i === 0 ? featuredBadge : featuredBadgeOther;
+              const isLogo = !!item.logoBg;
+              const resolvedImage = resolveAssetUrl(item.image);
+              const imageBlock = isLogo ? (
+                <div className="pimg logo" style={{ background: item.logoBg ?? "#241C16" }}>
+                  <span className="pbadge">{badge}</span>
+                  {resolvedImage ? (
+                    <img src={resolvedImage} alt={item.name} loading="lazy" />
                   ) : null}
-                  <p>{item.blurb}</p>
-                  <div className="port-btns">
-                    {primaryCta}
-                    <a className="btn ghost sm" href={`/${locale}/portfolio/`}>
-                      {featuredCtaSeeAll}
-                    </a>
+                </div>
+              ) : resolvedImage ? (
+                <div className="pimg">
+                  <span className="ph">{item.name}</span>
+                  <span className="pbadge">{badge}</span>
+                  <img src={resolvedImage} alt={item.name} loading="lazy" />
+                </div>
+              ) : (
+                <div className="pimg">
+                  <span className="ph">{item.name}</span>
+                  <span className="pbadge">{badge}</span>
+                </div>
+              );
+              const primaryCta = item.url ? (
+                <a className="btn primary sm" href={item.url} target="_blank" rel="noopener">
+                  {featuredCtaVisit} <span className="ar">➔</span>
+                </a>
+              ) : (
+                <a
+                  className="btn primary sm"
+                  href={featuredWhatsappFallback}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {featuredCtaDiscuss} <span className="ar">➔</span>
+                </a>
+              );
+              return (
+                <div key={item.id} className="port-feat reveal" style={{ marginBottom: "26px" }}>
+                  {imageBlock}
+                  <div className="port-info">
+                    <h3>{item.name}</h3>
+                    <div className="psub">{item.sub}</div>
+                    {item.tags.length > 0 ? (
+                      <div className="ptags">
+                        {item.tags.map((tag, ti) => (
+                          <span key={ti}>{tag}</span>
+                        ))}
+                      </div>
+                    ) : null}
+                    <p>{item.blurb}</p>
+                    <div className="port-btns">
+                      {primaryCta}
+                      <a className="btn ghost sm" href={`/${locale}/portfolio/`}>
+                        {featuredCtaSeeAll}
+                      </a>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       <section className="sec g-blue" id="packages">
         <div className="wrap">

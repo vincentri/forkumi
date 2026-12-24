@@ -3,6 +3,7 @@ function apiOrigin(): string {
 }
 
 import { fetchNextOptions } from "./cache-config";
+import { FALLBACK_MARQUEE } from "./fallback-content";
 
 export async function getMarqueeItems(locale: "id" | "en"): Promise<string[]> {
   try {
@@ -12,11 +13,11 @@ export async function getMarqueeItems(locale: "id" | "en"): Promise<string[]> {
       fetchNextOptions(["public:marquee"]),
     );
     if (!response.ok) {
-      return [];
+      return FALLBACK_MARQUEE[locale];
     }
     const payload = (await response.json()) as { result?: { data?: { json?: string[] } } };
     return payload.result?.data?.json ?? [];
   } catch {
-    return [];
+    return FALLBACK_MARQUEE[locale];
   }
 }

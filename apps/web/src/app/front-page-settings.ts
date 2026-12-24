@@ -8,6 +8,22 @@ export const DEFAULT_DESCRIPTION = "Forkumi design subscription website";
 const ABSOLUTE_ASSET_PATTERN = /^(https?:|data:|blob:)/;
 const MANAGED_ASSET_PATTERN = /^\/?(uploads|defaults|assets)\//;
 
+/** Last published CMS values, used only while the API is unavailable. Page copy has its own defaults. */
+const FALLBACK_SETTINGS: Record<"id" | "en", FrontPageSettings> = {
+  id: {
+    homePageSeoMetaTitle: "Jasa Desain Grafis Langganan Unlimited | Forkumi",
+    homePageSeoMetaDescription:
+      "Desain unlimited buat startup & UMKM, 2–4 request aktif sekaligus: branding, sosial media, UI/UX. Desain pertama ≤24 jam, harga tetap, tanpa kontrak.",
+  },
+  en: {
+    homePageSeoMetaTitle: "Unlimited Design Subscription for Startups & SMEs | Forkumi",
+    homePageSeoMetaDescription:
+      "One flat monthly price, unlimited requests (2–4 active at a time) & revisions. Branding, social media & UI/UX delivered in 24h. Pause anytime.",
+    contactWhatsappUrl:
+      "https://wa.me/6580892716?text=Hi%20Forkumi!%20I%27m%20interested%20in%20your%20design%20subscription.",
+  },
+};
+
 /** Bundled with the web app, so it renders even when the API or CMS settings are unavailable. */
 export const BRAND_MARK_FALLBACK = "/assets/img/loading.png";
 
@@ -82,7 +98,7 @@ export async function getFrontPageSettings(locale: "id" | "en"): Promise<FrontPa
     );
 
     if (!response.ok) {
-      return {};
+      return FALLBACK_SETTINGS[locale];
     }
 
     const payload = (await response.json()) as {
@@ -91,6 +107,6 @@ export async function getFrontPageSettings(locale: "id" | "en"): Promise<FrontPa
 
     return payload.result?.data?.json ?? {};
   } catch {
-    return {};
+    return FALLBACK_SETTINGS[locale];
   }
 }
