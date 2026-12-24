@@ -1,7 +1,9 @@
+import type { CompareData } from "./compare";
 import type { FaqItemData } from "./faq";
 import type { IndustryItemData } from "./industry";
 import type { PlanOfInterestOption } from "./planOfInterest";
 import type { PlanItem } from "./plans";
+import type { PortfolioItem } from "./portfolio";
 import type { ProcessPhaseData } from "./processPhase";
 import type { SectionCardData, SectionCardKind } from "./sectionCard";
 import type { ServiceCategoryData } from "./serviceCategory";
@@ -627,4 +629,81 @@ export const FALLBACK_PLANS: Record<Locale, PlanItem[]> = byLocale((locale) =>
 export const FALLBACK_PLAN_OPTIONS: PlanOfInterestOption[] = PLANS.map((plan) => ({
   id: `plan-${plan.name}`,
   name: plan.name,
+}));
+
+/** Images live in `public/bundled`, which `resolveAssetUrl` leaves on the web origin. */
+const PORTFOLIOS = [
+  {
+    id: "fallback-jajanpedia",
+    name: "Jajanpedia",
+    sub: "Cerita Rasa & Kuliner Nusantara",
+    blurb: {
+      id: "Branding & website untuk platform kuliner Nusantara. Dari logo & identitas visual sampai desain web, kami bangun brand Jajanpedia dari nol biar cerita rasanya makin hidup.",
+      en: "Branding & website for a Nusantara culinary platform. From logo & visual identity to web design, we built the Jajanpedia brand from the ground up.",
+    },
+    image: "/bundled/portfolio/jajanpedia.webp",
+    logoBg: null,
+    tags: ["Branding", "Website", "F&B"],
+    url: "https://jajanpedia.com/",
+    igUrl: null,
+  },
+  {
+    id: "fallback-kak-yah-rasa",
+    name: "Kak-Yah Rasa",
+    sub: "Asian Cuisine Restaurant",
+    blurb: {
+      id: "Branding & logo untuk restoran masakan Asia Kak-Yah Rasa. Kami racik identitas visualnya biar terasa hangat, autentik, dan gampang diingat.",
+      en: "Branding & logo for the Asian cuisine restaurant Kak-Yah Rasa. We crafted a visual identity that feels warm, authentic, and memorable.",
+    },
+    image: "/bundled/portfolio/kak-yah-rasa.svg",
+    logoBg: "#F6F0E1",
+    tags: ["Branding", "Logo", "F&B"],
+    url: null,
+    igUrl: null,
+  },
+  {
+    id: "fallback-hoz-pasta",
+    name: "Hoz Pasta",
+    sub: "From Sea to Table",
+    blurb: {
+      id: "Website untuk restoran pasta premium “From Sea to Table”. Kami rancang desain web-nya biar tampil semewah rasanya.",
+      en: "Website for a premium pasta restaurant, “From Sea to Table.” We designed the site to look as premium as it tastes.",
+    },
+    image: "/bundled/portfolio/hoz-pasta.webp",
+    logoBg: null,
+    tags: ["Website", "F&B"],
+    url: "https://hozpasta.com/",
+    igUrl: "https://www.instagram.com/hozpasta/",
+  },
+];
+
+export const FALLBACK_PORTFOLIOS: Record<Locale, PortfolioItem[]> = byLocale((locale) =>
+  PORTFOLIOS.map((item) => ({ ...item, blurb: item.blurb[locale] })),
+);
+
+const COMPARE_ROWS = [
+  { label: { id: "Harga terjangkau", en: "Affordable price" }, cells: ["y", "n", "l"] },
+  {
+    label: { id: "Pengerjaan cepat (≤24 jam)", en: "Fast turnaround (≤24h)" },
+    cells: ["y", "l", "l"],
+  },
+  { label: { id: "Revisi sepuasnya", en: "Unlimited revisions" }, cells: ["y", "l", "l"] },
+  { label: { id: "Fleksibel & bebas ikatan", en: "Flexible, no lock-in" }, cells: ["y", "n", "y"] },
+  {
+    label: { id: "Kualitas profesional & konsisten", en: "Professional, consistent quality" },
+    cells: ["y", "y", "n"],
+  },
+  {
+    label: { id: "Tanpa drama rekrut & admin", en: "No hiring or admin hassle" },
+    cells: ["y", "n", "y"],
+  },
+  {
+    label: { id: "Fokus penuh ke bisnismu", en: "Stay focused on your business" },
+    cells: ["y", "l", "n"],
+  },
+];
+
+export const FALLBACK_COMPARE: Record<Locale, CompareData> = byLocale((locale) => ({
+  categories: ["Forkumi", "In-House", "AI"],
+  rows: COMPARE_ROWS.map((row) => ({ label: row.label[locale], cells: row.cells })),
 }));

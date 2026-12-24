@@ -68,7 +68,7 @@ const HERO_DEFAULTS: Record<
 
 const HERO_HIGHLIGHT_INDEX_DEFAULT = "1";
 const HERO_SECONDARY_URL_DEFAULT = "packages";
-const HERO_IMAGE_FALLBACK = "/assets/img/ill/palette.svg";
+const HERO_IMAGE_FALLBACK = "/assets/img/mascot.png";
 const HERO_WHATSAPP_FALLBACK =
   "https://wa.me/6580892716?text=Halo%20Forkumi!%20Saya%20tertarik%20dengan%20layanan%20desain%20langganan.";
 
@@ -457,7 +457,7 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
             <img
               className="mascot"
               src={mascotSrc ?? HERO_IMAGE_FALLBACK}
-              alt={mascotSrc ? (locale === "id" ? "Maskot Forkumi" : "Forkumi mascot") : ""}
+              alt={locale === "id" ? "Maskot Forkumi" : "Forkumi mascot"}
               fetchPriority="high"
             />
           </div>

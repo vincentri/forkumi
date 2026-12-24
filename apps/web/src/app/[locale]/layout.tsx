@@ -5,12 +5,7 @@ import type { ReactElement, ReactNode } from "react";
 
 import "../../styles/forkumi.css";
 import { ForkumiEffects } from "../forkumi-effects";
-import {
-  BRAND_MARK_FALLBACK,
-  getFrontPageSettings,
-  normalizeLocale,
-  resolveAssetUrl,
-} from "../front-page-settings";
+import { getFrontPageSettings, normalizeLocale, resolveAssetUrl } from "../front-page-settings";
 import { ExternalHtmlScripts } from "./_components/ExternalHtmlScripts";
 import { SiteFooter } from "./_components/SiteFooter";
 import { SiteNav } from "./_components/SiteNav";
@@ -44,14 +39,14 @@ export async function generateMetadata({
 }: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
   const { locale: rawLocale } = await params;
   const settings = await getFrontPageSettings(normalizeLocale(rawLocale));
-  const favicon = resolveAssetUrl(settings.favicon) ?? BRAND_MARK_FALLBACK;
+  const favicon = resolveAssetUrl(settings.favicon);
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_WEB_URL ?? "http://localhost:3000"),
     icons: {
-      icon: favicon,
-      shortcut: favicon,
-      apple: favicon,
+      icon: favicon ?? "/assets/img/favicon-32.png",
+      shortcut: favicon ?? "/assets/img/favicon-32.png",
+      apple: favicon ?? "/assets/img/favicon-180.png",
     },
   };
 }

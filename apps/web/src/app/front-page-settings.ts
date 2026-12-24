@@ -1,4 +1,4 @@
-import { fetchNextOptions } from "./cache-config";
+import { fetchNextOptions } from "./cache-config.ts";
 
 export type FrontPageSettings = Record<string, string>;
 
@@ -11,11 +11,13 @@ const MANAGED_ASSET_PATTERN = /^\/?(uploads|defaults|assets)\//;
 /** Last published CMS values, used only while the API is unavailable. Page copy has its own defaults. */
 const FALLBACK_SETTINGS: Record<"id" | "en", FrontPageSettings> = {
   id: {
+    homeFeaturedPortfolioId: "fallback-jajanpedia",
     homePageSeoMetaTitle: "Jasa Desain Grafis Langganan Unlimited | Forkumi",
     homePageSeoMetaDescription:
       "Desain unlimited buat startup & UMKM, 2–4 request aktif sekaligus: branding, sosial media, UI/UX. Desain pertama ≤24 jam, harga tetap, tanpa kontrak.",
   },
   en: {
+    homeFeaturedPortfolioId: "fallback-jajanpedia",
     homePageSeoMetaTitle: "Unlimited Design Subscription for Startups & SMEs | Forkumi",
     homePageSeoMetaDescription:
       "One flat monthly price, unlimited requests (2–4 active at a time) & revisions. Branding, social media & UI/UX delivered in 24h. Pause anytime.",
@@ -25,7 +27,7 @@ const FALLBACK_SETTINGS: Record<"id" | "en", FrontPageSettings> = {
 };
 
 /** Bundled with the web app, so it renders even when the API or CMS settings are unavailable. */
-export const BRAND_MARK_FALLBACK = "/assets/img/loading.png";
+export const BRAND_MARK_FALLBACK = "/assets/img/logo.svg";
 
 function apiOrigin(): string {
   return (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001").replace(/\/$/, "");

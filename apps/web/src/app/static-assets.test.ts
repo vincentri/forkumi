@@ -5,9 +5,9 @@ import test from "node:test";
 
 const SRC_DIR = join(import.meta.dirname, "..");
 const PUBLIC_DIR = join(SRC_DIR, "../public");
-const ASSET_PATH = /\/assets\/[^"'`)\n]+\.(?:svg|png|jpe?g|webp|ico)/g;
+const ASSET_PATH = /\/(?:assets|bundled)\/[^"'`)\n]+\.(?:svg|png|jpe?g|webp|ico)/g;
 
-test("every /assets path referenced in the source exists in public", () => {
+test("every bundled asset path referenced in the source exists in public", () => {
   const paths = new Set(
     readdirSync(SRC_DIR, { recursive: true, encoding: "utf-8" })
       .filter((file) => /\.(tsx?|css)$/.test(file) && !file.includes(".test."))
