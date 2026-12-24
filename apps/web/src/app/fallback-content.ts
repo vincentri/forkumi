@@ -641,7 +641,7 @@ const PORTFOLIOS = [
       id: "Branding & website untuk platform kuliner Nusantara. Dari logo & identitas visual sampai desain web, kami bangun brand Jajanpedia dari nol biar cerita rasanya makin hidup.",
       en: "Branding & website for a Nusantara culinary platform. From logo & visual identity to web design, we built the Jajanpedia brand from the ground up.",
     },
-    image: "/bundled/portfolio/jajanpedia-website.webp",
+    image: "/bundled/portfolio/jajanpedia-homepage.webp",
     logoBg: null,
     tags: ["Branding", "Website", "F&B"],
     url: "https://jajanpedia.com/",
