@@ -664,10 +664,10 @@ const PORTFOLIOS = [
   {
     id: "fallback-hoz-pasta",
     name: "Hoz Pasta",
-    sub: "From Sea to Table",
+    sub: "Pasta, Pizza & Coffee",
     blurb: {
-      id: "Website untuk restoran pasta premium “From Sea to Table”. Kami rancang desain web-nya biar tampil semewah rasanya.",
-      en: "Website for a premium pasta restaurant, “From Sea to Table.” We designed the site to look as premium as it tastes.",
+      id: "Website untuk restoran pasta & pizza dengan harga terjangkau. Kami rancang desain web-nya biar menunya langsung bikin lapar.",
+      en: "Website for an affordable pasta and pizza restaurant. We designed the site to make you hungry at first glance.",
     },
     image: "/bundled/portfolio/hoz-pasta-website.webp",
     logoBg: null,
