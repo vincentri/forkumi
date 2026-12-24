@@ -1240,9 +1240,10 @@ nav .brand img {
 .port-feat:hover .pimg.logo img {
   transform: scale(1.04);
 }
+/* Bottom corner: website screenshots have their logo and menu at the top. */
 .pbadge {
   position: absolute;
-  top: 14px;
+  bottom: 14px;
   left: 14px;
   z-index: 2;
   background: var(--gold);

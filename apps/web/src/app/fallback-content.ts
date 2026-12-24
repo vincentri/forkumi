@@ -669,7 +669,7 @@ const PORTFOLIOS = [
       id: "Website untuk restoran pasta premium “From Sea to Table”. Kami rancang desain web-nya biar tampil semewah rasanya.",
       en: "Website for a premium pasta restaurant, “From Sea to Table.” We designed the site to look as premium as it tastes.",
     },
-    image: "/bundled/portfolio/hoz-pasta.webp",
+    image: "/bundled/portfolio/hoz-pasta-website.webp",
     logoBg: null,
     tags: ["Website", "F&B"],
     url: "https://hozpasta.com/",
