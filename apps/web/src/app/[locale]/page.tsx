@@ -414,9 +414,9 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
           alt=""
         />
         <img
-          className="sparkle"
+          className="sparkle sparkle-extra"
           src="/assets/img/sparkle_gold_bright.png"
-          style={{ bottom: "26%", left: "30%", width: "32px" }}
+          style={{ bottom: "26%", left: "50%", width: "32px" }}
           data-d="0.8"
           alt=""
         />

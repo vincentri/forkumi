@@ -284,6 +284,19 @@ nav .brand img {
     transform 0.15s,
     box-shadow 0.2s;
 }
+@media (max-width: 360px) {
+  .talk {
+    font-size: 12px;
+    padding: 9px 12px;
+    white-space: nowrap;
+  }
+  .lang {
+    flex-shrink: 0;
+  }
+  .nav-right {
+    gap: 6px;
+  }
+}
 .talk:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px -6px rgba(30, 42, 86, 0.5);
@@ -547,6 +560,12 @@ nav .brand img {
   z-index: 1;
   opacity: 0.9;
   will-change: transform;
+}
+/* Narrow screens have no free space beside the copy, so keep stars off the text. */
+@media (max-width: 760px) {
+  .sparkle-extra {
+    display: none;
+  }
 }
 
 /* page hero (subpages) */
@@ -1088,17 +1107,21 @@ nav .brand img {
 .cmp-row {
   display: grid;
   grid-template-columns: 1.9fr repeat(3, 1fr);
-  align-items: center;
+  align-items: stretch;
 }
 .cmp-row:not(.cmp-head):nth-child(odd) {
   background: #fcf8f1;
 }
 .cmp-c {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 14px 6px;
   text-align: center;
   font-size: 14px;
 }
 .cmp-c.crit {
+  justify-content: flex-start;
   text-align: left;
   padding-left: 24px;
   font-weight: 600;
@@ -1144,6 +1167,16 @@ nav .brand img {
   color: #9aa0ae;
 }
 @media (max-width: 600px) {
+  .cmp {
+    min-width: 0;
+  }
+  .cmp-row {
+    grid-template-columns: 1.6fr repeat(3, 1fr);
+  }
+  .cmp-head .cmp-c {
+    font-size: 13px;
+    padding: 14px 4px;
+  }
   .cmp-c {
     font-size: 13px;
     padding: 12px 4px;
@@ -1588,6 +1621,22 @@ nav .brand img {
 }
 .cta-sec .sparkle {
   opacity: 0.9;
+}
+/* Inline styles place the stars for wide screens; !important moves them into the padding
+   and stops the scroll parallax, which would drag them back over the copy. */
+@media (max-width: 760px) {
+  .cta-sec .sparkle {
+    top: 14px !important;
+    left: 20px !important;
+    width: 32px !important;
+    transform: none !important;
+  }
+  .cta-sec .sparkle ~ .sparkle {
+    top: auto !important;
+    left: auto !important;
+    right: 20px !important;
+    bottom: 12px !important;
+  }
 }
 
 /* vision/mission */

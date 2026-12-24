@@ -130,7 +130,7 @@ export default async function ServicesPage({ params }: ServicesPageProps): Promi
           alt=""
         />
         <img
-          className="sparkle"
+          className="sparkle sparkle-extra"
           src="/assets/img/sparkle_gold_bright.png"
           style={{ bottom: "14%", right: "22%", width: "30px" }}
           data-d="0.8"
