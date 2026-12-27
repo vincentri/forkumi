@@ -61,16 +61,19 @@ type Floater = {
   /** Parallax depth: larger values drift further with pointer and scroll. */
   depth: number;
   spin: number;
+  size: number;
 };
 
 /** Bobbing, spinning, and drifting apart as the section scrolls away. */
 function float(floaters: Floater[], frame: Frame): void {
-  floaters.forEach(({ object, at, depth, spin }, i) => {
+  floaters.forEach(({ object, at, depth, spin, size }, i) => {
     const phase = i * 1.7;
-    const spread = 1 + frame.exit * 0.7 + frame.hop * 0.15;
+    // Shrinks while drifting off, so nothing is cut by the edge of the canvas.
+    const spread = 1 + frame.exit * 0.1;
+    object.scale.setScalar(size * (1 - frame.exit * 0.8));
     object.position.set(
       at[0] * spread + frame.pointerX * depth * 0.22,
-      at[1] * spread + Math.sin(frame.time * 1.1 + phase) * 0.12 + frame.exit * depth * 1.6,
+      at[1] * spread + Math.sin(frame.time * 1.1 + phase) * 0.12 + frame.exit * depth * 0.6,
       at[2] + Math.sin(frame.hop * Math.PI) * 0.4,
     );
     object.rotation.z = frame.time * spin + phase + frame.exit * 2.5;
@@ -84,8 +87,7 @@ function asterisks(
   const geometry = asteriskGeometry();
   return places.map(({ at, size, color }, i) => {
     const object = solid(geometry, vinyl(color, 0.35));
-    object.scale.setScalar(size);
-    return { object, at, depth: 0.6 + (i % 3) * 0.5, spin: i % 2 ? -0.35 : 0.28 };
+    return { object, at, size, depth: 0.6 + (i % 3) * 0.5, spin: i % 2 ? -0.35 : 0.28 };
   });
 }
 

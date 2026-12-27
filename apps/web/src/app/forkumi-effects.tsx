@@ -4,6 +4,7 @@ import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+import { mountLenses } from "./liquid-lens.ts";
 import { scrollProgress } from "./scroll-progress.ts";
 
 /** Cards that lean towards the pointer. Their transform reads --rx, --ry, --mx and --my. */
@@ -155,6 +156,31 @@ function trackPointer(): () => void {
   };
 }
 
+/** Flags the nav while a navy section is behind it, so its glass and labels can adapt. */
+function adaptNav(): () => void {
+  const nav = document.querySelector("nav");
+  const behind = new Set<Element>();
+  // A thin band at the height of the bar.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) behind.add(target);
+        else behind.delete(target);
+      }
+      // An attribute, because React owns the class name.
+      if (nav) nav.dataset.over = behind.size > 0 ? "dark" : "light";
+    },
+    { rootMargin: "-5% 0px -94% 0px" },
+  );
+  document
+    .querySelectorAll(".sec.dark,.cta-sec,footer")
+    .forEach((element) => observer.observe(element));
+  return () => {
+    observer.disconnect();
+    delete nav?.dataset.over;
+  };
+}
+
 export function ForkumiEffects(): null {
   const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
@@ -210,9 +236,13 @@ export function ForkumiEffects(): null {
 
     // Re-observe elements that appear after route-change hydration.
     const again = window.setTimeout(observeAll, 50);
+    const unmountLenses = mountLenses();
+    const releaseNav = adaptNav();
 
     return () => {
       window.clearTimeout(again);
+      unmountLenses();
+      releaseNav();
       observer.disconnect();
     };
   }, [pathname]);

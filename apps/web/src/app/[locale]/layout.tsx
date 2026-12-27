@@ -6,6 +6,7 @@ import type { ReactElement, ReactNode } from "react";
 import "lenis/dist/lenis.css";
 import "../../styles/forkumi.css";
 import "../../styles/motion.css";
+import "../../styles/glass.css";
 import { ForkumiEffects } from "../forkumi-effects";
 import { getFrontPageSettings, normalizeLocale, resolveAssetUrl } from "../front-page-settings";
 import { ExternalHtmlScripts } from "./_components/ExternalHtmlScripts";
