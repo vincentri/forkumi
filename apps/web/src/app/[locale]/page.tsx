@@ -17,6 +17,8 @@ import {
   buildWebsiteJsonLd,
 } from "../seo";
 import { JsonLd } from "./_components/JsonLd";
+import { MarqueeStrip } from "./_components/MarqueeStrip";
+import { StageSlot } from "./_components/StageSlot";
 import { WhySubscribeSection } from "./_components/WhySubscribeSection";
 import { PlansSection } from "./_components/PlansSection";
 import { FaqCollapse } from "./_components/FaqCollapse";
@@ -288,6 +290,8 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
     settings.heroCtaSecondaryUrl || HERO_SECONDARY_URL_DEFAULT,
   );
   const mascotSrc = resolveAssetUrl(settings.heroImage);
+  // The 3D duck stands in for the mascot artwork; any other CMS image is shown as uploaded.
+  const isBundledMascot = !mascotSrc || /mascot[^/]*$/i.test(mascotSrc);
   const scrollText =
     firstValue(settings.heroScrollText, defaults.scrollText) ?? defaults.scrollText;
   const marqueeItems = await getMarqueeItems(locale);
@@ -405,28 +409,7 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
   return (
     <>
       <JsonLd data={[buildOrganizationJsonLd(settings), buildWebsiteJsonLd(settings)]} />
-      <header className="hero" id="top">
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_purple.png"
-          style={{ top: "17%", left: "43%", width: "42px" }}
-          data-d="0.5"
-          alt=""
-        />
-        <img
-          className="sparkle sparkle-extra"
-          src="/assets/img/sparkle_gold_bright.png"
-          style={{ bottom: "26%", left: "50%", width: "32px" }}
-          data-d="0.8"
-          alt=""
-        />
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_rose.png"
-          style={{ top: "30%", right: "30%", width: "50px" }}
-          data-d="0.6"
-          alt=""
-        />
+      <header className="hero" id="top" data-scroll>
         <div className="stamp">{stamp}</div>
         <div className="wrap">
           <div className="hero-left">
@@ -460,6 +443,7 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
               alt={locale === "id" ? "Maskot Forkumi" : "Forkumi mascot"}
               fetchPriority="high"
             />
+            {isBundledMascot ? <StageSlot scene="hero" /> : null}
           </div>
         </div>
         <a className="scrolldown" href="#stats">
@@ -468,20 +452,12 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
         </a>
       </header>
 
-      <div className="strip">
-        {marqueeItems.length > 0 ? (
-          <div className="t">
-            <span>
-              {marqueeItems.map((item) => `✦ ${item}`).join("\u00A0\u00A0\u00A0") +
-                "\u00A0\u00A0\u00A0"}
-            </span>
-            <span aria-hidden="true">
-              {marqueeItems.map((item) => `✦ ${item}`).join("\u00A0\u00A0\u00A0") +
-                "\u00A0\u00A0\u00A0"}
-            </span>
-          </div>
-        ) : null}
-      </div>
+      {marqueeItems.length > 0 ? (
+        <div className="strips">
+          <MarqueeStrip items={marqueeItems.toReversed()} className="back" decorative />
+          <MarqueeStrip items={marqueeItems} />
+        </div>
+      ) : null}
 
       <section className="sec g-lav" id="stats">
         <div className="wrap">
@@ -503,7 +479,7 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
               </h2>
             </div>
           </div>
-          <div className="stats">
+          <div className="stats fan" data-scroll>
             {whyStats.map((stat, i) => (
               <div key={i} className="stat reveal" style={{ background: stat.bgColor }}>
                 <div className="num" style={{ color: stat.textColor }}>
@@ -575,7 +551,7 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
                 </a>
               );
               return (
-                <div key={item.id} className="port-feat reveal" style={{ marginBottom: "26px" }}>
+                <div key={item.id} className="port-feat reveal" data-scroll>
                   {imageBlock}
                   <div className="port-info">
                     <h3>{item.name}</h3>
@@ -652,21 +628,8 @@ export default async function HomePage({ params }: HomePageProps): Promise<React
         </div>
       </section>
 
-      <section className="cta-sec">
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_gold_bright.png"
-          style={{ top: "20%", left: "14%", width: "44px" }}
-          data-d="0.6"
-          alt=""
-        />
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_rose.png"
-          style={{ bottom: "18%", right: "16%", width: "52px" }}
-          data-d="0.7"
-          alt=""
-        />
+      <section className="cta-sec" data-scroll>
+        <StageSlot scene="cta" />
         <div className="wrap">
           <span
             className="eyebrow center reveal"

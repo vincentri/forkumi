@@ -3,7 +3,9 @@ import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactElement, ReactNode } from "react";
 
+import "lenis/dist/lenis.css";
 import "../../styles/forkumi.css";
+import "../../styles/motion.css";
 import { ForkumiEffects } from "../forkumi-effects";
 import { getFrontPageSettings, normalizeLocale, resolveAssetUrl } from "../front-page-settings";
 import { ExternalHtmlScripts } from "./_components/ExternalHtmlScripts";
@@ -11,6 +13,7 @@ import { SiteFooter } from "./_components/SiteFooter";
 import { SiteNav } from "./_components/SiteNav";
 import { SiteSplash } from "./_components/SiteSplash";
 import { SoftNavInterceptor } from "./_components/SoftNavInterceptor";
+import { Stage3D } from "./_components/Stage3D";
 
 const SUPPORTED_LOCALES = ["id", "en"] as const;
 
@@ -69,6 +72,7 @@ export default async function LocaleLayout({
       <body>
         <SoftNavInterceptor locale={locale} />
         <ForkumiEffects />
+        <Stage3D />
         <ExternalHtmlScripts id="header" html={settings.headerScript} />
         <SiteSplash settings={settings} />
         <div id="cursor" />

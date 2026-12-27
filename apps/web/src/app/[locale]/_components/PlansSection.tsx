@@ -56,7 +56,7 @@ export async function PlansSection({
   return (
     <>
       {plans.length > 0 ? (
-        <div className="plans">
+        <div className="plans fan" data-scroll>
           <JsonLd data={buildPlansJsonLd(locale, plans)} />
           {plans.map((plan) => (
             <Fragment key={plan.id}>{renderPlanCard(plan, locale)}</Fragment>

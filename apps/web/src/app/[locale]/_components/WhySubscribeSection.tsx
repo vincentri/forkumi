@@ -100,7 +100,7 @@ export async function WhySubscribeSection({
             </div>
             <p className="intro reveal d1">{intro}</p>
           </div>
-          <div className="grid g3">
+          <div className="grid g3 fan" data-scroll>
             {cards.map((card, i) => (
               <div key={i} className={`gcard ${card.color} reveal`}>
                 <div className="ci">
@@ -118,7 +118,7 @@ export async function WhySubscribeSection({
       </section>
 
       {cols > 0 && compareData.rows.length > 0 ? (
-        <section className="sec dark" id="compare">
+        <section className="sec dark" id="compare" data-scroll>
           <div className="wrap">
             <div className="sec-top">
               <div>
@@ -126,14 +126,14 @@ export async function WhySubscribeSection({
                   {cmp.eye}
                 </span>
                 <h2 className="sec-head reveal" style={{ color: "#fff" }}>
-                  {cmp.headLine1}
+                  <span>{cmp.headLine1}</span>
                   <br />
                   <span className="hl">{cmp.headLine2}</span>
                 </h2>
               </div>
             </div>
 
-            <div className="cmp-wrap reveal" style={{ marginTop: "30px" }}>
+            <div className="cmp-wrap reveal" data-scroll style={{ marginTop: "30px" }}>
               <div className="cmp" style={{ gridTemplateColumns: gridTemplate }}>
                 <div
                   className="cmp-row cmp-head"

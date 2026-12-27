@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 
 import { firstValue, localeHref } from "../../front-page-settings";
+import { StageSlot } from "./StageSlot";
 
 type CtaBandProps = {
   locale: "id" | "en";
@@ -65,21 +66,8 @@ export function CtaBand({ locale, settings }: CtaBandProps): ReactElement {
   );
 
   return (
-    <section className="cta-sec">
-      <img
-        className="sparkle"
-        src="/assets/img/sparkle_gold_bright.png"
-        style={{ top: "20%", left: "14%", width: "44px" }}
-        data-d="0.6"
-        alt=""
-      />
-      <img
-        className="sparkle"
-        src="/assets/img/sparkle_rose.png"
-        style={{ bottom: "18%", right: "16%", width: "52px" }}
-        data-d="0.7"
-        alt=""
-      />
+    <section className="cta-sec" data-scroll>
+      <StageSlot scene="cta" />
       <div className="wrap">
         <span
           className="eyebrow center reveal"

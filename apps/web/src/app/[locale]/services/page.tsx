@@ -15,6 +15,7 @@ import { getServiceCategories } from "../../serviceCategory";
 import { Breadcrumb } from "../_components/Breadcrumb";
 import { CtaBand } from "../_components/CtaBand";
 import { Fab } from "../_components/Fab";
+import { StageSlot } from "../_components/StageSlot";
 
 export const generateMetadata = pageMetadata("services");
 
@@ -121,21 +122,8 @@ export default async function ServicesPage({ params }: ServicesPageProps): Promi
 
   return (
     <>
-      <section className="page-hero">
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_purple.png"
-          style={{ top: "40%", right: "8%", width: "46px" }}
-          data-d="0.5"
-          alt=""
-        />
-        <img
-          className="sparkle sparkle-extra"
-          src="/assets/img/sparkle_gold_bright.png"
-          style={{ bottom: "14%", right: "22%", width: "30px" }}
-          data-d="0.8"
-          alt=""
-        />
+      <section className="page-hero" data-scroll>
+        <StageSlot scene="services" />
         <div className="wrap">
           <Breadcrumb locale={locale} page="services" current={PAGE_LABEL[locale]} />
           <h1>
@@ -160,7 +148,7 @@ export default async function ServicesPage({ params }: ServicesPageProps): Promi
             </div>
           </div>
           {categories.length > 0 ? (
-            <div className="svccats">
+            <div className="svccats" data-scroll>
               {categories.map((card) => {
                 const iconSrc = resolveAssetUrl(card.image) ?? card.bundledImage;
                 return (
@@ -197,7 +185,7 @@ export default async function ServicesPage({ params }: ServicesPageProps): Promi
           {industries.length > 0 ? (
             <div>
               {industries.map((item, i) => (
-                <div key={item.id} className="ind reveal">
+                <div key={item.id} className="ind reveal" data-scroll>
                   <div className="n">
                     <span className="idx">{String(i + 1).padStart(2, "0")}</span>
                     <span className="name">{item.name}</span>

@@ -16,6 +16,7 @@ import { getPlanOfInterestOptions } from "../../planOfInterest";
 import { ContactForm } from "../_components/ContactForm";
 import { Breadcrumb } from "../_components/Breadcrumb";
 import { Fab } from "../_components/Fab";
+import { StageSlot } from "../_components/StageSlot";
 
 export const generateMetadata = pageMetadata("contact");
 
@@ -114,14 +115,8 @@ export default async function ContactPage({ params }: ContactPageProps): Promise
 
   return (
     <>
-      <section className="page-hero">
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_rose.png"
-          style={{ top: "42%", right: "10%", width: "46px" }}
-          data-d="0.5"
-          alt=""
-        />
+      <section className="page-hero" data-scroll>
+        <StageSlot scene="contact" />
         <div className="wrap">
           <Breadcrumb locale={locale} page="contact" current={PAGE_LABEL[locale]} />
           <h1>

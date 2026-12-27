@@ -16,6 +16,7 @@ import { PlansSection } from "../_components/PlansSection";
 import { Breadcrumb } from "../_components/Breadcrumb";
 import { CtaBand } from "../_components/CtaBand";
 import { Fab } from "../_components/Fab";
+import { StageSlot } from "../_components/StageSlot";
 
 export const generateMetadata = pageMetadata("packages");
 
@@ -157,14 +158,8 @@ export default async function PackagesPage({ params }: PackagesPageProps): Promi
 
   return (
     <>
-      <section className="page-hero">
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_gold_bright.png"
-          style={{ top: "40%", right: "10%", width: "46px" }}
-          data-d="0.5"
-          alt=""
-        />
+      <section className="page-hero" data-scroll>
+        <StageSlot scene="packages" />
         <div className="wrap">
           <Breadcrumb locale={locale} page="packages" current={PAGE_LABEL[locale]} />
           <h1>
@@ -195,7 +190,7 @@ export default async function PackagesPage({ params }: PackagesPageProps): Promi
             </div>
           </div>
           {included.length > 0 ? (
-            <div className="grid">
+            <div className="grid" data-scroll>
               {included.map((card) => {
                 const iconPath = card.icon ? SECTION_CARD_ICONS[card.icon] : null;
                 return (

@@ -15,6 +15,7 @@ import { WhySubscribeSection } from "../_components/WhySubscribeSection";
 import { Breadcrumb } from "../_components/Breadcrumb";
 import { CtaBand } from "../_components/CtaBand";
 import { Fab } from "../_components/Fab";
+import { StageSlot } from "../_components/StageSlot";
 
 export const generateMetadata = pageMetadata("about");
 
@@ -150,14 +151,8 @@ export default async function AboutPage({ params }: AboutPageProps): Promise<Rea
 
   return (
     <>
-      <section className="page-hero">
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_purple.png"
-          style={{ top: "40%", right: "9%", width: "46px" }}
-          data-d="0.5"
-          alt=""
-        />
+      <section className="page-hero" data-scroll>
+        <StageSlot scene="about" />
         <div className="wrap">
           <Breadcrumb locale={locale} page="about" current={PAGE_LABEL[locale]} />
           <h1>
@@ -205,7 +200,7 @@ export default async function AboutPage({ params }: AboutPageProps): Promise<Rea
             <p className="intro reveal d1">{trIntro}</p>
           </div>
           {trustCards.length > 0 ? (
-            <div className="grid g3">
+            <div className="grid g3" data-scroll>
               {trustCards.map((card) => {
                 const iconPath = card.icon ? SECTION_CARD_ICONS[card.icon] : null;
                 return (
@@ -225,7 +220,7 @@ export default async function AboutPage({ params }: AboutPageProps): Promise<Rea
         </div>
       </section>
 
-      <section className="sec dark" id="process">
+      <section className="sec dark" id="process" data-scroll>
         <div className="wrap">
           <div className="sec-top">
             <div>
@@ -242,7 +237,7 @@ export default async function AboutPage({ params }: AboutPageProps): Promise<Rea
           {processPhases.length > 0 ? (
             <div>
               {processPhases.map((phase, i) => (
-                <div key={phase.id} className="phase reveal">
+                <div key={phase.id} className="phase reveal" data-scroll>
                   <div className="big">0{i + 1}</div>
                   <div>
                     <h3>{phase.title}</h3>

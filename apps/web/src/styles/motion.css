@@ -1,0 +1,563 @@
+/*
+ * Motion layer, loaded after forkumi.css.
+ *
+ * forkumi-effects.tsx writes scroll progress onto [data-scroll] elements:
+ *   --enter  0 to 1 while the element rises into view
+ *   --pass   0 to 1 over its whole trip through the viewport
+ *   --exit   0 to 1 while it leaves through the top
+ * Every var() falls back to the settled state, so the page is complete without
+ * JavaScript and under prefers-reduced-motion.
+ */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: linear(
+    0,
+    0.35 7%,
+    0.83 15%,
+    1.06 21%,
+    1.12 26%,
+    1.1 31%,
+    1.01 42%,
+    0.98 52%,
+    1 68%,
+    1
+  );
+}
+
+/* Lenis drives anchor scrolling; the native version would fight it. */
+html {
+  scroll-behavior: auto;
+}
+body {
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 3px;
+}
+.sec.dark :focus-visible,
+.cta-sec :focus-visible,
+footer :focus-visible {
+  outline-color: var(--gold);
+}
+
+/* ---------- cursor ---------- */
+#cursor,
+#dot {
+  left: 0;
+  top: 0;
+  opacity: 0;
+}
+#cursor.on,
+#dot.on {
+  opacity: 1;
+}
+
+/* ---------- navigation ---------- */
+/* Condenses into a floating pill. Desktop only: the phone drawer is a fixed child of
+   nav, so nav has to stay full width there. */
+@media (min-width: 761px) {
+  nav {
+    inset: 0 0 auto;
+    margin: 0 auto;
+    max-width: 100%;
+    border-radius: 0;
+    transition:
+      max-width 0.6s var(--ease-out),
+      top 0.6s var(--ease-out),
+      padding 0.6s var(--ease-out),
+      border-radius 0.6s var(--ease-out),
+      background 0.3s,
+      box-shadow 0.3s;
+  }
+  nav.scrolled {
+    top: 14px;
+    max-width: min(1120px, calc(100% - 40px));
+    padding: 9px 14px 9px 20px;
+    border-radius: 60px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px) saturate(1.4);
+    box-shadow:
+      0 18px 40px -18px rgba(30, 42, 86, 0.35),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+  nav .brand span {
+    display: none;
+  }
+  .nav-links {
+    gap: 18px;
+  }
+  .lang,
+  .talk {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- 3D stage ---------- */
+.stage {
+  position: absolute;
+  z-index: 0;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.stage.live canvas {
+  opacity: 1;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  background: radial-gradient(
+    60% 70% at 78% 46%,
+    #efe3ff 0%,
+    rgba(255, 226, 228, 0.75) 45%,
+    rgba(251, 244, 227, 0) 100%
+  );
+}
+.hero .wrap {
+  max-width: 1400px;
+}
+.hero h1 {
+  font-size: clamp(42px, 6.5vw, 98px);
+  text-wrap: balance;
+}
+.hero-right {
+  width: clamp(300px, 41vw, 620px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.hero-right img.mascot {
+  width: 72%;
+  transition: opacity 0.35s;
+}
+.stage-hero {
+  inset: -28% -9% -9%;
+}
+.hero-right:has(.stage.live) img.mascot {
+  opacity: 0;
+}
+.hero-left {
+  opacity: calc(1 - var(--exit, 0) * 1.1);
+}
+.hero h1 > span,
+.page-hero h1 > span {
+  display: inline-block;
+  text-wrap: balance;
+}
+.hero h1 > span:nth-of-type(1) {
+  translate: calc(var(--exit, 0) * -9vw) 0;
+}
+.hero h1 > span:nth-of-type(2) {
+  translate: calc(var(--exit, 0) * 14vw) 0;
+}
+.hero h1 > span:nth-of-type(3) {
+  font-size: 0.74em;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  margin-top: 0.14em;
+  translate: calc(var(--exit, 0) * -4vw) 0;
+}
+.hero .hl {
+  transform-origin: 0 100%;
+}
+
+/* ---------- marquee ---------- */
+.strips {
+  position: relative;
+  z-index: 2;
+  height: 92px;
+  margin: -24px 0 -34px;
+  overflow-x: clip;
+}
+.strips .strip {
+  position: absolute;
+  inset: 18px -3vw auto;
+  rotate: -1.6deg;
+  box-shadow: 0 16px 34px -18px rgba(30, 42, 86, 0.6);
+}
+.strips .strip.back {
+  rotate: 1.8deg;
+  background: linear-gradient(90deg, var(--purple-lt), var(--rose-lt), var(--gold-lt));
+  color: var(--navy);
+}
+.strips .strip.back .t {
+  animation-direction: reverse;
+}
+.strips:hover .t {
+  animation-play-state: paused;
+}
+
+/* ---------- cards ---------- */
+.stat,
+.gcard,
+.svccat,
+.plan,
+.vmc {
+  position: relative;
+}
+.stat,
+.gcard,
+.svccat,
+.plan,
+.vmc,
+.port-feat .pimg {
+  --lift: 0px;
+  transition:
+    opacity 0.7s var(--ease-out),
+    transform 0.7s var(--ease-out),
+    box-shadow 0.3s;
+}
+.stat.reveal.in,
+.gcard.reveal.in,
+.svccat.reveal.in,
+.plan.reveal.in,
+.vmc {
+  transform: perspective(900px) translateY(var(--lift)) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg)) scale(var(--grow, 1));
+}
+.plan.best {
+  --grow: 1.04;
+}
+.leaning.leaning {
+  --lift: -8px;
+  transition-duration: 0.7s, 0.18s, 0.3s;
+}
+.stat,
+.plan {
+  box-shadow: var(--shadow);
+}
+/* Light that follows the pointer across the card. */
+.stat::after,
+.gcard::after,
+.svccat::after,
+.plan::after,
+.vmc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.85),
+    transparent 70%
+  );
+  mix-blend-mode: soft-light;
+}
+.leaning::after {
+  opacity: 1;
+}
+.gcard .ci,
+.svccat .ic {
+  transition: transform 0.7s var(--ease-spring);
+}
+.gcard.leaning .ci,
+.svccat.leaning .ic {
+  transform: translateY(-4px) rotate(-8deg) scale(1.12);
+}
+
+/* ---------- services ---------- */
+.ind .name {
+  translate: calc((1 - var(--enter, 1)) * 9vw) 0;
+}
+
+/* ---------- comparison ---------- */
+.sec.dark {
+  overflow: clip;
+}
+
+/* ---------- portfolio ---------- */
+.port-feat {
+  margin-bottom: 26px;
+}
+.port-feat .pimg {
+  transform: perspective(1200px)
+    rotateY(calc((1 - var(--enter, 1)) * 32deg + var(--ry, 0deg) * 0.6))
+    rotateX(calc(var(--rx, 0deg) * 0.6));
+  transform-origin: 0 50%;
+}
+.port-feat:hover .pimg img {
+  transform: scale(1.03);
+}
+
+/* ---------- process ---------- */
+.phase .big {
+  color: color-mix(in oklab, var(--gold) calc(var(--enter, 1) * 100%), rgba(255, 255, 255, 0.18));
+  translate: 0 calc((0.5 - var(--pass, 0.5)) * 46px);
+}
+
+/* ---------- page heroes ---------- */
+.page-hero .wrap {
+  position: relative;
+  z-index: 1;
+}
+.stage-services,
+.stage-portfolio,
+.stage-packages,
+.stage-about,
+.stage-contact {
+  inset: 70px max(2vw, calc(50vw - 640px)) 0 auto;
+  width: min(48vw, 620px);
+}
+@media (min-width: 761px) {
+  .page-hero {
+    min-height: min(600px, 78vh);
+    display: flex;
+    align-items: center;
+  }
+  /* Text keeps to its half, so the scene beside it stays clickable. */
+  .page-hero .wrap {
+    pointer-events: none;
+  }
+  .page-hero .wrap > * {
+    max-width: 52%;
+    pointer-events: auto;
+  }
+}
+@media (max-width: 760px) {
+  .page-hero {
+    padding: 104px 0 24px;
+  }
+  .page-hero .stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 290px;
+    margin-bottom: 10px;
+  }
+}
+
+/* ---------- closing call to action ---------- */
+.cta-sec {
+  --scene: clamp(270px, 32vw, 440px);
+  padding-bottom: calc(var(--scene) - 20px);
+}
+.cta-sec .wrap {
+  position: relative;
+  z-index: 1;
+}
+.stage-cta {
+  inset: auto 0 0;
+  height: var(--scene);
+}
+.sec.dark,
+.cta-sec {
+  clip-path: inset(
+    0 calc((1 - var(--enter, 1)) * 6vw) round 44px 44px var(--foot, 44px) var(--foot, 44px)
+  );
+}
+.cta-sec {
+  --foot: 0px;
+}
+
+/* ---------- desktop choreography ---------- */
+@media (min-width: 981px) {
+  /* Cards start as one pile in the middle and deal themselves out. */
+  .fan > .reveal {
+    --away: clamp(0, 1 - var(--enter, 1) * 1.45, 1);
+    translate: calc(var(--slot) * -108% * var(--away)) calc(var(--away) * 60px);
+    rotate: calc(var(--slot) * 7deg * var(--away));
+  }
+  .fan.g3 > :nth-child(3n + 1),
+  .plans.fan > .plan:nth-of-type(3n + 1) {
+    --slot: -1;
+  }
+  .fan.g3 > :nth-child(3n + 2),
+  .plans.fan > .plan:nth-of-type(3n + 2) {
+    --slot: 0;
+    z-index: 1;
+  }
+  .fan.g3 > :nth-child(3n),
+  .plans.fan > .plan:nth-of-type(3n) {
+    --slot: 1;
+  }
+  .stats.fan > :nth-child(4n + 1) {
+    --slot: -1.5;
+  }
+  .stats.fan > :nth-child(4n + 2) {
+    --slot: -0.5;
+  }
+  .stats.fan > :nth-child(4n + 3) {
+    --slot: 0.5;
+  }
+  .stats.fan > :nth-child(4n) {
+    --slot: 1.5;
+  }
+
+  /* The table tips up from lying flat. */
+  .cmp-wrap {
+    overflow: visible;
+    perspective: 1300px;
+  }
+  .cmp {
+    transform-origin: 50% 100%;
+    --away: clamp(0, 1 - var(--enter, 1) * 1.25, 1);
+    transform: rotateX(calc(var(--away) * 52deg)) scale(calc(1 - var(--away) * 0.12));
+  }
+
+  /* Projects stack on top of each other while scrolling. */
+  .port-stack .port-feat {
+    position: sticky;
+    top: 104px;
+    margin-bottom: 60px;
+  }
+  .port-stack .port-feat:nth-child(2) {
+    top: 122px;
+  }
+  .port-stack .port-feat:nth-child(n + 3) {
+    top: 140px;
+  }
+}
+/* A card taller than the screen must scroll normally, or its end is unreachable. */
+@media (min-width: 981px) and (max-height: 640px) {
+  .port-stack .port-feat:nth-child(n) {
+    position: static;
+  }
+}
+
+/* ---------- entrances ---------- */
+/* Hidden start states apply only when the script that ends them can run. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero h1 > span,
+  .page-hero h1 > span {
+    animation: line-up 1s var(--ease-out) backwards;
+  }
+  .hero h1 > .hl,
+  .page-hero h1 > .hl {
+    animation: swipe-in 0.8s var(--ease-out) backwards;
+  }
+  h1 > span:nth-of-type(2) {
+    animation-delay: 0.12s !important;
+  }
+  h1 > span:nth-of-type(3) {
+    animation-delay: 0.22s !important;
+  }
+  .hero .sub,
+  .page-hero p {
+    animation: fadeUp 0.8s 0.35s var(--ease-out) backwards;
+  }
+  .hero .cta {
+    animation: fadeUp 0.8s 0.45s var(--ease-out) backwards;
+  }
+
+  /* Section headings: the heading itself stays put while its lines arrive. */
+  h2.reveal {
+    opacity: 1;
+    transform: none;
+  }
+  h2.reveal > span {
+    display: inline-block;
+  }
+  h2.reveal:not(.in) > span {
+    visibility: hidden;
+  }
+  h2.reveal.in > span {
+    animation: line-up 0.9s var(--ease-out) backwards;
+  }
+  h2.reveal.in > .hl {
+    animation: swipe-in 0.75s 0.16s var(--ease-out) backwards;
+  }
+  .eyebrow::before {
+    transform-origin: 0 50%;
+    transition: scale 0.8s 0.15s var(--ease-out);
+  }
+  .eyebrow.reveal:not(.in)::before {
+    scale: 0 1;
+  }
+
+  .cmp-wrap .mk {
+    scale: 0;
+    transition: scale 0.7s var(--ease-spring);
+  }
+  .cmp-wrap.in .mk {
+    scale: 1;
+  }
+  .cmp-row:nth-child(3) .mk {
+    transition-delay: 0.08s;
+  }
+  .cmp-row:nth-child(4) .mk {
+    transition-delay: 0.16s;
+  }
+  .cmp-row:nth-child(5) .mk {
+    transition-delay: 0.24s;
+  }
+  .cmp-row:nth-child(6) .mk {
+    transition-delay: 0.32s;
+  }
+  .cmp-row:nth-child(n + 7) .mk {
+    transition-delay: 0.4s;
+  }
+  .btn.primary,
+  .talk {
+    transition:
+      translate 0.35s var(--ease-out),
+      transform 0.15s,
+      box-shadow 0.2s,
+      filter 0.2s;
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(70%) rotate(3deg);
+    clip-path: inset(-20% -10% 100% -10%);
+  }
+  to {
+    transform: none;
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+@keyframes swipe-in {
+  from {
+    transform: rotate(-5deg) translateX(-14px);
+    clip-path: inset(-10% 100% -20% -5%);
+  }
+  to {
+    transform: rotate(-1.5deg);
+    clip-path: inset(-10% -5% -20% -5%);
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .strip .t {
+    animation: none;
+  }
+  /* The ring only makes sense while it follows the pointer. */
+  body {
+    cursor: auto;
+  }
+  #cursor,
+  #dot {
+    display: none;
+  }
+}

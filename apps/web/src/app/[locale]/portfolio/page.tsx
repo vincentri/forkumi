@@ -15,6 +15,7 @@ import { getPortfolios } from "../../portfolio";
 import { Breadcrumb } from "../_components/Breadcrumb";
 import { CtaBand } from "../_components/CtaBand";
 import { Fab } from "../_components/Fab";
+import { StageSlot } from "../_components/StageSlot";
 
 export const generateMetadata = pageMetadata("portfolio");
 
@@ -115,18 +116,16 @@ export default async function PortfolioPage({ params }: PortfolioPageProps): Pro
   const igParagraph = firstValue(settings.portfolioIgParagraph, igDef.paragraph) ?? igDef.paragraph;
   const igUrl = safeHref(settings.socialInstagramUrl, INSTAGRAM_FALLBACK);
 
+  const stageImages = items
+    .filter((item) => !item.logoBg)
+    .flatMap((item) => resolveAssetUrl(item.image) ?? []);
+
   const fabHref = safeHref(settings.contactWhatsappUrl, WHATSAPP_FALLBACK);
 
   return (
     <>
-      <section className="page-hero">
-        <img
-          className="sparkle"
-          src="/assets/img/sparkle_rose.png"
-          style={{ top: "38%", right: "9%", width: "48px" }}
-          data-d="0.5"
-          alt=""
-        />
+      <section className="page-hero" data-scroll>
+        <StageSlot scene="portfolio" images={stageImages} />
         <div className="wrap">
           <Breadcrumb locale={locale} page="portfolio" current={PAGE_LABEL[locale]} />
           <h1>
@@ -140,68 +139,72 @@ export default async function PortfolioPage({ params }: PortfolioPageProps): Pro
 
       <section className="sec g-lav">
         <div className="wrap">
-          {items.map((item, i) => {
-            const badge = i === 0 ? featuredBadge : featuredBadgeOther;
-            const isLogo = !!item.logoBg;
-            const resolvedImage = resolveAssetUrl(item.image);
-            const imageBlock = isLogo ? (
-              <div className="pimg logo" style={{ background: item.logoBg ?? "#241C16" }}>
-                <span className="pbadge">{badge}</span>
-                {resolvedImage ? <img src={resolvedImage} alt={item.name} loading="lazy" /> : null}
-              </div>
-            ) : resolvedImage ? (
-              <div className="pimg">
-                <span className="ph">{item.name}</span>
-                <span className="pbadge">{badge}</span>
-                <img src={resolvedImage} alt={item.name} loading="lazy" />
-              </div>
-            ) : (
-              <div className="pimg">
-                <span className="ph">{item.name}</span>
-                <span className="pbadge">{badge}</span>
-              </div>
-            );
-            const primaryCta = item.url ? (
-              <a className="btn primary sm" href={item.url} target="_blank" rel="noopener">
-                {featuredCtaVisit} <span className="ar">➔</span>
-              </a>
-            ) : (
-              <a
-                className="btn primary sm"
-                href={featuredWhatsappFallback}
-                target="_blank"
-                rel="noopener"
-              >
-                {featuredCtaDiscuss} <span className="ar">➔</span>
-              </a>
-            );
-            const secondaryCta = item.igUrl ? (
-              <a className="btn ghost sm" href={item.igUrl} target="_blank" rel="noopener">
-                Instagram
-              </a>
-            ) : null;
-            return (
-              <div key={item.id} className="port-feat reveal" style={{ marginBottom: "26px" }}>
-                {imageBlock}
-                <div className="port-info">
-                  <h3>{item.name}</h3>
-                  <div className="psub">{item.sub}</div>
-                  {item.tags.length > 0 ? (
-                    <div className="ptags">
-                      {item.tags.map((tag, ti) => (
-                        <span key={ti}>{tag}</span>
-                      ))}
-                    </div>
+          <div className="port-stack">
+            {items.map((item, i) => {
+              const badge = i === 0 ? featuredBadge : featuredBadgeOther;
+              const isLogo = !!item.logoBg;
+              const resolvedImage = resolveAssetUrl(item.image);
+              const imageBlock = isLogo ? (
+                <div className="pimg logo" style={{ background: item.logoBg ?? "#241C16" }}>
+                  <span className="pbadge">{badge}</span>
+                  {resolvedImage ? (
+                    <img src={resolvedImage} alt={item.name} loading="lazy" />
                   ) : null}
-                  <p>{item.blurb}</p>
-                  <div className="port-btns">
-                    {primaryCta}
-                    {secondaryCta}
+                </div>
+              ) : resolvedImage ? (
+                <div className="pimg">
+                  <span className="ph">{item.name}</span>
+                  <span className="pbadge">{badge}</span>
+                  <img src={resolvedImage} alt={item.name} loading="lazy" />
+                </div>
+              ) : (
+                <div className="pimg">
+                  <span className="ph">{item.name}</span>
+                  <span className="pbadge">{badge}</span>
+                </div>
+              );
+              const primaryCta = item.url ? (
+                <a className="btn primary sm" href={item.url} target="_blank" rel="noopener">
+                  {featuredCtaVisit} <span className="ar">➔</span>
+                </a>
+              ) : (
+                <a
+                  className="btn primary sm"
+                  href={featuredWhatsappFallback}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {featuredCtaDiscuss} <span className="ar">➔</span>
+                </a>
+              );
+              const secondaryCta = item.igUrl ? (
+                <a className="btn ghost sm" href={item.igUrl} target="_blank" rel="noopener">
+                  Instagram
+                </a>
+              ) : null;
+              return (
+                <div key={item.id} className="port-feat reveal" data-scroll>
+                  {imageBlock}
+                  <div className="port-info">
+                    <h3>{item.name}</h3>
+                    <div className="psub">{item.sub}</div>
+                    {item.tags.length > 0 ? (
+                      <div className="ptags">
+                        {item.tags.map((tag, ti) => (
+                          <span key={ti}>{tag}</span>
+                        ))}
+                      </div>
+                    ) : null}
+                    <p>{item.blurb}</p>
+                    <div className="port-btns">
+                      {primaryCta}
+                      {secondaryCta}
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
           <div className="ig-cta reveal">
             <div>
               <h3>{igHeading}</h3>
